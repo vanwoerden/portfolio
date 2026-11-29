@@ -22,11 +22,24 @@ def run_once() -> None:
     except Exception as exc:  # calendar access is optional; never block the task sync
         print("warning: calendar events unavailable: %s" % exc)
         evs = []
-    snap = snapshot.build(events=evs)
+    try:
+        snap = snapshot.build(events=evs)
+    except Exception as exc:  # Things may not be running yet (e.g. just after login)
+        print("warning: things database unavailable: %s" % exc)
+        return
     snapshot.write(snap)
     print(publish.publish(snap))
     print("synced: %d projects, %d to-dos, %d events"
           % (len(snap["projects"]), len(snap["todos"]), len(snap["events"])))
+
+
+def _wait_for_database(retry_seconds: int) -> str:
+    while True:
+        try:
+            return find_database()
+        except FileNotFoundError as exc:
+            print("warning: %s" % exc)
+            time.sleep(retry_seconds)
 
 
 def main() -> None:
@@ -35,11 +48,15 @@ def main() -> None:
     args = ap.parse_args()
     run_once()
     if args.watch:
-        db = find_database()
+        db = _wait_for_database(args.watch)
         seen, last_run = _mtime(db), time.time()
         while True:
             time.sleep(args.watch)
-            current = _mtime(db)
+            try:
+                current = _mtime(db)
+            except FileNotFoundError as exc:
+                print("warning: %s" % exc)
+                continue
             # Calendar changes don't touch the Things DB, so also refresh periodically.
             if current != seen or time.time() - last_run >= REFRESH_SECONDS:
                 seen, last_run = current, time.time()

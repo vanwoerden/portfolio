@@ -4,3 +4,6 @@ dist/
 
 # Local Netlify folder
 .netlify
+
+# Private application prep pages: internal material, must never reach the public repo
+apply/

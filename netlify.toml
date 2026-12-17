@@ -19,6 +19,19 @@
   path = "/family-ingest"
   function = "family-ingest"
 
+# Application prep pages: token-gated, uploaded from the Mac (see scripts/upload-apply.js).
+[[edge_functions]]
+  path = "/apply"
+  function = "apply"
+
+[[edge_functions]]
+  path = "/apply/*"
+  function = "apply"
+
+[[edge_functions]]
+  path = "/apply-ingest"
+  function = "apply-ingest"
+
 [[edge_functions]]
   path = "/*"
   function = "gate"

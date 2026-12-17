@@ -5,7 +5,8 @@ export const COOKIE_NAME = "__stf_session";
 
 // "family-link" is the shared, reusable link for ernst.works/family; "family" is the
 // cookie it exchanges for. Both are signed with FAMILY_TOKEN_SECRET, never ACCESS_TOKEN_SECRET.
-export type TokenType = "activation" | "session" | "family-link" | "family";
+// "apply-link" and "apply" do the same for ernst.works/apply, signed with APPLY_TOKEN_SECRET.
+export type TokenType = "activation" | "session" | "family-link" | "family" | "apply-link" | "apply";
 
 export interface TokenPayload {
   v: number;
@@ -139,4 +140,25 @@ export async function getFamilySession(request: Request, secret: string): Promis
   const raw = parseCookies(request)[FAMILY_COOKIE_NAME];
   if (!raw) return null;
   return verifyToken(raw, "family", secret);
+}
+
+// ---- Application prep area (/apply) ----------------------------------------
+// A reusable link with an expiry (set when minting it) exchanges for a cookie that
+// expires at the same moment. Rotating APPLY_TOKEN_SECRET revokes every link and cookie.
+
+export const APPLY_COOKIE_NAME = "__apply_session";
+
+export async function mintApplySessionToken(secret: string, exp: number): Promise<string> {
+  return signPayload({ v: 1, jti: randomJti(), exp, typ: "apply" }, secret);
+}
+
+export function serializeApplyCookie(token: string, exp: number): string {
+  const maxAge = Math.max(0, exp - Math.floor(Date.now() / 1000));
+  return `${APPLY_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/apply; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+export async function getApplySession(request: Request, secret: string): Promise<TokenPayload | null> {
+  const raw = parseCookies(request)[APPLY_COOKIE_NAME];
+  if (!raw) return null;
+  return verifyToken(raw, "apply", secret);
 }

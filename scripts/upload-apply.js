@@ -3,6 +3,8 @@
 //   node scripts/upload-apply.js
 //
 // Run it again after every change: each upload replaces all files under /apply.
+// Only the presentation pages go up: edit.html and the editor's stylesheet stay local,
+// and fit.json is cut down to the text the presentation page shows.
 // Requires APPLY_INGEST_SECRET and SITE_URL in .env; APPLY_INGEST_SECRET must match the
 // value in the Netlify dashboard (Site configuration > Environment variables).
 
@@ -11,6 +13,26 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', 'apply');
 const EXTENSIONS = new Set(['.html', '.json', '.css', '.js', '.md']);
+const LOCAL_ONLY = (key) => path.posix.basename(key) === 'edit.html' || key === 'shared/fit.css';
+
+// Keep only what the presentation page renders: no turned-off sections, strength,
+// posting quotes or flags.
+function presentationData(json) {
+  const d = JSON.parse(json);
+  return JSON.stringify({
+    role: d.role,
+    company: d.company,
+    intro: d.intro,
+    updated: d.updated,
+    requirements: (d.requirements || []).filter((r) => !r.hidden).map((r) => ({
+      id: r.id,
+      requirement: r.requirement,
+      summary: r.summary,
+      samples: (r.samples || []).filter((s) => !s.hidden).map((s) => ({ title: s.title, detail: s.detail, link: s.link })),
+    })),
+  }, null, 2);
+}
+
 const FILE_KEY = /^[a-z0-9-]+(\/[a-z0-9-]+)*\/[a-z0-9_-]+(\.[a-z0-9_-]+)*\.(html|json|css|js|md)$/;
 
 function loadEnv(filePath) {
@@ -41,7 +63,9 @@ function collect(dir, files = {}) {
       console.warn(`Skipping ${key}: use lowercase names inside a folder, like wistia-hosting/index.html`);
       continue;
     }
-    files[key] = fs.readFileSync(full, 'utf8');
+    if (LOCAL_ONLY(key)) continue;
+    const content = fs.readFileSync(full, 'utf8');
+    files[key] = path.posix.basename(key) === 'fit.json' ? presentationData(content) : content;
   }
   return files;
 }

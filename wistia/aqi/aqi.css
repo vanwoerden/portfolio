@@ -1,0 +1,237 @@
+/* Beijing air quality calendar, rebuilt from aqi.fyi/beijing/ (css/style.css, css/best_time.css)
+   for the cover letter. Scoped to .aqi. Fonts and leading come from /type/pairings.css;
+   colors follow the page's light/dark mode. The layout keeps the original fixed geometry: a
+   1200px calendar (which the month counts and week bars are tuned to), with the legend and
+   caption hanging off its right edge, as they did at aqi.fyi's usual window widths. */
+
+.aqi {
+    --aqi-fg: var(--fg);
+    --aqi-muted: var(--muted);
+    --aqi-panel: rgb(20, 19, 36);
+    --aqi-track: var(--line);
+    --aqi-shadow: 0 15px 36px -15px rgba(0, 0, 0, 0.8);
+    --aqi-outline: rgba(255, 250, 224, 0.35);
+    position: relative;
+    width: 1400px;
+    font-family: var(--font-body);
+    font-weight: var(--body-weight);
+    line-height: var(--body-leading);
+    font-size: 17px;
+    color: var(--aqi-fg);
+}
+
+html[data-mode="light"] .aqi {
+    --aqi-panel: #fff;
+    --aqi-track: #ddd;
+    --aqi-shadow: 0 15px 36px -15px #B4B8C6;
+    --aqi-outline: rgba(9, 8, 21, 0.55);
+}
+
+.cl-wide.cl-wide--scroll { width: min(1400px, 100%); overflow-x: auto; overflow-y: hidden; padding-bottom: 1rem; }
+
+.aqi .content { width: 1200px; margin: 0; }
+
+.aqi h2,
+.aqi h3 { margin: 0; padding: 0; max-width: none; }
+
+.aqi h3 {
+    font-family: var(--font-display);
+    font-weight: var(--title-weight);
+    line-height: var(--title-leading);
+    font-size: 2.4em;
+    padding-bottom: 0.4em;
+}
+
+.aqi h2 {
+    font-family: var(--font-body);
+    font-weight: var(--body-weight);
+    line-height: var(--body-leading);
+    font-size: 1.2em;
+}
+
+.aqi .bold {
+    font-family: var(--font-display);
+    font-weight: var(--title-weight);
+}
+
+.aqi .shadow { box-shadow: var(--aqi-shadow); }
+.aqi .container-3-narrow { max-width: 320px; }
+.aqi .container-9 { max-width: 900px; }
+.aqi .container-12 { max-width: 1250px; clear: both; }
+.aqi .flex-container { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-start; }
+.aqi .flex-item { display: block; }
+.aqi .left { float: left; text-align: left; }
+.aqi .center { margin: 0 auto; justify-content: center; }
+
+.aqi svg { display: block; margin: 0 auto; overflow: visible; }
+
+/* Title sentence and year picker */
+.aqi .best-month-sentence { overflow: auto; }
+.aqi .custom-select { position: relative; display: inline-flex; align-items: center; vertical-align: baseline; }
+.aqi .select-css {
+    display: inline;
+    font-family: var(--font-display);
+    font-weight: var(--title-weight);
+    line-height: var(--title-leading);
+    font-size: 1em;
+    color: var(--aqi-fg);
+    max-width: 100%;
+    margin: 0;
+    padding: 0.1em 0.85em 0.1em 0.3em;
+    field-sizing: content; /* hug the year instead of the widest option */
+    border: 0;
+    border-radius: 0.05em;
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--aqi-panel);
+    cursor: pointer;
+}
+.aqi .custom-select::after {
+    content: "";
+    position: absolute;
+    right: 0.25em;
+    top: 50%;
+    transform: translateY(-65%); /* digits have no descenders: center on them, not the line box */
+    width: 0.45em;
+    height: 0.3em;
+    background: var(--aqi-fg);
+    -webkit-mask: url("/wistia/aqi/triangle.svg") center / contain no-repeat;
+    mask: url("/wistia/aqi/triangle.svg") center / contain no-repeat;
+    pointer-events: none;
+}
+.aqi .select-css:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.aqi .select-css option { color: var(--aqi-fg); background: var(--aqi-panel); }
+
+/* Sentence and sliders */
+.aqi #title { margin-bottom: 2em; text-align: left; justify-content: left; align-items: center; }
+.aqi .pad-2 { padding-right: 1.2em; font-size: 1.1em; }
+.aqi .cal-sliders { padding-bottom: 2em; }
+/* One row, centered on the slider handles: PM2.5 slider · "for" · hours slider. */
+.aqi .slider-cont {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    width: fit-content;
+    max-width: 660px;
+    margin-top: 1em;
+    padding: 1.25em 1.75em;
+    background: var(--aqi-panel);
+    border-radius: 0.3em;
+}
+.aqi .slider-cont > * { float: none; margin: 0; padding: 0; }
+
+/* PM2.5 slider: value on top, then the color scale with the handle on it, then the labels. */
+.aqi .pm-slider { position: relative; width: 250px; height: 68px; }
+.aqi .pm-slider .leftie { position: static; }
+.aqi #target-aqi-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-left: -9px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    transition: margin-left 0.2s ease-out;
+}
+.aqi #pm-scale { position: absolute; top: 30px; height: 8px; width: 250px; border-radius: 2px; }
+.aqi #pm-scale > div { height: 100%; }
+.aqi #pm-scale .good { background: #BFF5DB; width: 2%; }
+.aqi #pm-scale .moderate { background: #F7DB76; width: 3.83%; }
+.aqi #pm-scale .unhealthy-sensitive { background: #E8A945; width: 3.33%; }
+.aqi #pm-scale .unhealthy { background: #D1324C; width: 15.83%; }
+.aqi #pm-scale .very-unhealthy { background: #880D1E; width: 16.67%; }
+.aqi #pm-scale .hazardous { background: #242038; width: 41.67%; }
+.aqi #pm-scale .extreme { background: #000; width: 16.67%; }
+html:not([data-mode="light"]) .aqi #pm-scale .hazardous,
+html:not([data-mode="light"]) .aqi #pm-scale .extreme { box-shadow: inset 0 0 0 1px var(--line); }
+.aqi #pm-labels { position: absolute; top: 50px; width: 250px; }
+.aqi .pm-label { font-size: 0.7em; line-height: var(--body-leading); color: var(--aqi-muted); background: none; }
+.aqi .pm-label.good { margin-left: -15px; }
+.aqi .pm-label.unhealthy { margin-left: 36px; }
+.aqi .pm-label.hazardous { margin-left: 60px; }
+.aqi .blue-link { text-align: right; }
+
+.aqi input[type=range] { -webkit-appearance: none; appearance: none; background: none; margin: 0; }
+/* The PM2.5 slider runs on top of the color scale: its own track is invisible and lines up
+   with #pm-scale (8px tall, 8px down), so the handle sits centered on the scale. */
+.aqi #slider-aqi-best-time {
+    position: absolute;
+    z-index: 1;
+    top: 30px;
+    left: 0;
+    display: block;
+    width: 250px;
+    height: 8px;
+    margin: 0;
+}
+.aqi #slider-aqi-best-time::-webkit-slider-runnable-track { height: 8px; background: transparent; }
+.aqi #slider-aqi-best-time::-moz-range-track { height: 8px; background: transparent; }
+.aqi #slider-aqi-best-time::-webkit-slider-thumb { margin-top: -4px; }
+.aqi #slider-hours-best-time { width: 100px; flex: none; }
+.aqi .hours-slider { display: flex; align-items: center; gap: 0.75em; white-space: nowrap; }
+.aqi h3.for {
+    font-family: var(--font-body);
+    font-weight: var(--body-weight);
+    line-height: var(--body-leading);
+    font-size: 1.2em;
+}
+.aqi input[type=range]::-webkit-slider-runnable-track { height: 5px; background: var(--aqi-track); border: none; border-radius: 6px; }
+.aqi input[type=range]::-moz-range-track { height: 5px; background: var(--aqi-track); border: none; border-radius: 3px; }
+.aqi input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--aqi-panel);
+    border: 2px solid var(--aqi-fg);
+    margin-top: -6px;
+}
+.aqi input[type=range]::-moz-range-thumb {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    background: var(--aqi-panel);
+    border: 2px solid var(--aqi-fg);
+}
+.aqi input[type=range]:focus { outline: none; }
+.aqi #slider-aqi-best-time:focus::-webkit-slider-runnable-track { background: transparent; }
+.aqi input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--accent); }
+.aqi input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--accent); }
+
+/* Monthly counts above the calendar */
+.aqi #bad-days-container { margin-top: 1em; margin-left: 60px; width: 1100px; position: absolute; }
+/* Month name, count and "bad days" stack tightly: each line gets a box a little taller than
+   its text and is centered in it, instead of taking the full body leading. */
+.aqi .bad-month-container { float: left; width: calc(100% / 12); display: flex; flex-direction: column; align-items: center; }
+.aqi .bad-month-container > div { display: flex; align-items: center; justify-content: center; width: 100%; }
+.aqi .month { height: 1.2em; font-size: 1.2em; text-align: center; }
+.aqi .month.bold { font-family: var(--font-body); font-weight: var(--body-weight); }
+.aqi .month-label { height: 1.25em; font-size: 0.7em; text-align: center; }
+
+/* Calendar (SVG drawn by calendar.js) */
+.aqi #calendar-container { height: auto; }
+.aqi svg .month { fill: none; stroke: var(--bg); stroke-width: 2px; padding: 0; }
+.aqi svg .day { fill: var(--bg); stroke-width: 0; }
+.aqi #dataDays rect { stroke: var(--bg); }
+.aqi .dayLabel { fill: var(--aqi-fg); font-size: 0.6em; }
+.aqi .monthLabel { display: none; }
+.aqi .yearLabel { fill: var(--aqi-fg); font-size: 1em; }
+.aqi .key { fill: var(--aqi-fg); font-size: 0.5em; }
+
+/* Weekly bars under the calendar */
+.aqi #weeks-container { margin-top: -0.85em; margin-left: 30.5px; height: 50px; clear: both; }
+.aqi .week-rect {
+    float: left;
+    width: 21.29px;
+    background: #084081;
+    border-top: 3px solid #022957;
+    transition: height 0.3s ease-out;
+}
+
+.aqi .calendar-caption {
+    position: absolute;
+    right: 2em;
+    width: 120px;
+    margin-top: -18.8em;
+    font-size: 0.7em;
+    color: var(--aqi-muted);
+}

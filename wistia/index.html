@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oh no, a cover letter · Ernst van Woerden</title>
+<!-- Approved font pairings only (generated); see scripts/lib/pairings.mjs. -->
+<link rel="stylesheet" href="/type/pairings.css">
+<link rel="stylesheet" href="/wistia/letter.css">
+<link rel="stylesheet" href="/wistia/aqi/aqi.css">
+</head>
+<body>
+<main class="cl-main">
+  <h1 class="cl-title">Oh no, a cover letter.</h1>
+
+  <p>I was trained as an industrial designer. But when I found out about Flash, something clicked: I could just make interactive things, right then and there.</p>
+
+  <p>At first, life was great. Soon enough, I realized that to build real products, I needed help. So I focused on being the best designer I could be in multidisciplinary teams.</p>
+
+  <p>With tools like Cursor and Claude, I'm having a deja-vu: I can just build stuff. Today, I spend much more time working in code, directly addressing UI papercuts and polish that used to be hard to prioritize.</p>
+
+  <p>Working with tools like Claude and Cursor has also unlocked building on other platforms: Siri / native iOS proof-of-concepts for QuickBooks, <a href="https://ernst.works/on/dutch-dutch-app/" target="_blank" rel="noopener">complete features (in Flutter) for a companion app for Dutch &amp; Dutch smart speakers</a>, and most recently a multi-platform homeowner app in Tauri and Rust.</p>
+
+  <p>Good software means thinking now, next, and later. I love to paint an ambitious picture, then dial it back and build the first step towards that future. But I prefer when strong ideas come from across the whole company. Being able to do more has crystallized the value I can bring as a designer. It's becoming easier and easier to bring ideas to life, for anyone. So increasingly, I find myself guiding cross functional teams on what to build.</p>
+
+  <p>Over the last ~2 years I’ve led design for sales tax filing in QuickBooks (<a href="https://ernst.works/activate/eyJ2IjoxLCJqdGkiOiI3MzI1YWVlZmEzYzgxODg0YzA3YWE3MTI0ZWFjYTk2NCIsImV4cCI6MTc5ODg1ODU2OSwidHlwIjoiYWN0aXZhdGlvbiJ9.-bX-jG636RpHzcY4KE-r6CTcH-DQAIdA826SYAysCXE" target="_blank" rel="noopener">secret link 1</a>, <a href="https://ernst.works/activate/eyJ2IjoxLCJqdGkiOiJmMmU0YWQ2ZjIyZmZiMGRhMGIwYjRkZDU0YjViYjE2ZiIsImV4cCI6MTc5ODg1ODU2OSwidHlwIjoiYWN0aXZhdGlvbiJ9.iSpPTHZjzGQBiRyQchdurBO9w_eeMG2ZqE8GDPb0r7A" target="_blank" rel="noopener">secret link 2</a>, <a href="https://ernst.works/activate/eyJ2IjoxLCJqdGkiOiJmMTM5OGM0ZDg4Y2RlOTI1MDZlNzUzZDk0N2QwODExOCIsImV4cCI6MTc5ODg1ODU2OSwidHlwIjoiYWN0aXZhdGlvbiJ9.NdOPJQIT0r1EhNIIRaiKBzESpGFwkmmAoSUC-NHQyz0" target="_blank" rel="noopener">secret link 3</a>), taking sales tax from a compliance only app to a revenue generating machine that saves QuickBooks users valuable time and effort.</p>
+
+  <p>To make that happen, I designed a uniform filing experience that reduces the complexity of filing 45 returns in 45 states into one that looks and feels familiar, but flexes to support each state’s specific filing requirements. A set of filing design principles is the backbone for ensuring a cohesive experience. I paired it with an interactive prototype that shows in detail how filing works in each state.</p>
+
+  <p>Today, I focus on helping our users handle complex bookkeeping transactions correctly, across a number of products and platforms, from web to mobile, in- and outside of QuickBooks.</p>
+
+  <h2 class="cl-heading">Some people say graphic design is their passion. Mine is datavisualization.</h2>
+
+  <p>I visualized <a href="https://aqi.fyi/beijing/" target="_blank" rel="noopener">air quality in Beijing</a>, and <a href="https://ourworldindata.org/coronavirus#explore-our-data-on-covid-19" target="_blank" rel="noopener">designed a data explorer</a> for Our World in Data during the Covid-19 pandemic.</p>
+
+  <!-- Rebuilt from aqi.fyi/beijing/ (github.com/vanwoerden/aqi); styles in /wistia/aqi/aqi.css. -->
+  <figure class="cl-wide cl-wide--scroll" aria-label="Beijing air quality calendar">
+    <div class="aqi">
+      <div class="content">
+      <div class="container-12  best-month-sentence center">
+      <h3 class="small left has-padding">The “best” month in terms of air in
+      <span class="custom-select">
+      <select class="select-css shadow" id="year-selector" aria-label="Year">
+      <option value="2008">2008</option>
+      <option value="2009">2009</option>
+      <option value="2010">2010</option>
+      <option value="2011">2011</option>
+      <option value="2012">2012</option>
+      <option value="2013">2013</option>
+      <option value="2014">2014</option>
+      <option value="2015">2015</option>
+      <option value="2016">2016</option>
+      <option value="2017">2017</option>
+      <option value="2018">2018</option>
+      <option selected="selected" value="2019">2019</option>
+      </select>
+      </span>
+      was <span id="best-month">August</span>
+      </h3>
+      </div>
+      <div class="container-12 flex-container center" id="title">
+      <div class="container-3-narrow flex-item">
+      <h2 class="pad-2">
+      There were <span id="yearly-bad-days" class="value"></span> days for which the PM 2.5 level exceeded <span id="target-aqi-sentence" class="value"></span> <span class="value">&mu;g/m<sup>3</sup></span> for <span id="target-duration-sentence" class="value"></span> <span class="value">hours or more.</span>
+      </h2>
+      </div>
+      <div class="container-9 flex-item">
+      <div class="cal-sliders">
+      <div class="slider-cont shadow">
+      <div class="pm-slider left">
+      <div id="pm-scale">
+      <div class="good left"></div>
+      <div class="moderate left"></div>
+      <div class="unhealthy-sensitive left"></div>
+      <div class="unhealthy left"></div>
+      <div class="very-unhealthy left"></div>
+      <div class="hazardous left"></div>
+      <div class="extreme left"></div>
+      </div>
+      <div id="pm-labels">
+      <div class="pm-label good left">Good</div>
+      <div class="pm-label unhealthy left">Unhealthy</div>
+      <div class="pm-label hazardous left">Hazardous</div>
+      </div>
+      <div class="leftie">
+      <div id="target-aqi-container">
+      <span id="target-aqi" class="blue-link">30</span>
+      &mu;g/m<sup>3</sup>
+      </div>
+      <span><input id="slider-aqi-best-time" aria-label="PM2.5 threshold in micrograms per cubic meter" type="range" min="0" max="600" step="1" value="25" list="tickmarks"></span>
+      </div>
+      </div>
+      <h3 class="for left">
+      for
+      </h3>
+      <div class="hours-slider left">
+      <input id="slider-hours-best-time" aria-label="Minimum hours above the threshold" type="range" min="0" max="24" step="1" value="8">
+      <span class="hours-text"><span id="target-duration" class="blue-link">8</span> hours or more.</span>
+      </div>
+      </div>
+      </div>
+      </div>
+      </div>
+      <div id="bad-days-container">
+      <div class="bad-month-container">
+      <div class="month-label">JANUARY</div>
+      <div id="0" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">FEBRUARY</div>
+      <div id="1" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">MARCH</div>
+      <div id="2" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">APRIL</div>
+      <div id="3" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">MAY</div>
+      <div id="4" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">JUNE</div>
+      <div id="5" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">JULY</div>
+      <div id="6" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">AUGUST</div>
+      <div id="7" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">SEPTEMBER</div>
+      <div id="8" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">OCTOBER</div>
+      <div id="9" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">NOVEMBER</div>
+      <div id="10" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      <div class="bad-month-container">
+      <div class="month-label">DECEMBER</div>
+      <div id="11" class="month bold"></div>
+      <div class="month-label">bad days</div>
+      </div>
+      </div>
+      <div id="calendar-container"></div>
+      <div id="weeks-container"></div>
+      <div class="calendar-caption">
+      PM2.5 > <span id="caption-aqi">25</span> &mu;g/m<sup>3</sup> for
+      </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="cl-wide">
+    <iframe src="https://ourworldindata.org/grapher/covid?metric=xm&amp;interval=cum&amp;relative=relative&amp;tab=map&amp;hideControls=false" title="Our World in Data COVID-19 data explorer" loading="lazy" allow="web-share; clipboard-write"></iframe>
+  </figure>
+
+  <p>I haven’t worked on video tools directly, but I have told stories with video and animation at <a href="https://www.nhlo.nl/" target="_blank" rel="noopener">Studio Tony</a> and on <a href="https://www.youtube.com/watch?v=uTR_7r9Wioc" target="_blank" rel="noopener">Xiaomi’s global marketing team</a>. Understanding the mechanics of a good story helps me to this day when I need to get people excited about an idea or a possible future.</p>
+
+  <p>I’d love to tell you more about this stuff. Let me know if I should: <a href="mailto:e.vanwoerden@gmail.com">e.vanwoerden@gmail.com</a></p>
+
+  <p class="cl-links"><a href="https://www.linkedin.com/in/evanwoerden/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://dribbble.com/seriousness" target="_blank" rel="noopener">Dribbble</a></p>
+</main>
+<script src="/wistia/aqi/d3.min.js"></script>
+<script src="/wistia/aqi/calendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* GENERATED from data/font-scores.json by scripts/lib/pairings.mjs. Do not edit. */
+
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Newsreader:opsz,wght@6..72,200..800&family=Syne:wght@400..800&display=swap");
+
+@font-face { font-family: "Azeret Mono"; src: url("/fonts/uncut/azeret-mono-400.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Azeret Mono"; src: url("/fonts/uncut/azeret-mono-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Fragment Mono"; src: url("/fonts/uncut/fragment-mono-400.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Franklin Gothic URW"; src: url("/fonts/FranklinGothicURW-Lig.woff") format("woff"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Franklin Gothic URW"; src: url("/fonts/FranklinGothicURW-Boo.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Franklin Gothic URW"; src: url("/fonts/FranklinGothicURW-Med.woff") format("woff"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/uncut/fraunces-400.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/uncut/fraunces-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Hedvig Letters Sans"; src: url("/fonts/uncut/hedvig-letters-sans-400.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/uncut/instrument-sans-400.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/uncut/instrument-sans-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("/fonts/uncut/martian-mono-400.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("/fonts/uncut/martian-mono-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url("/fonts/uncut/redaction-400.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url("/fonts/uncut/redaction-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Tiempos Headline"; src: url("/fonts/TiemposHeadline-Medium.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "VC Henrietta"; src: url("/fonts/VCHenrietta-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "VC Henrietta"; src: url("/fonts/VCHenrietta-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "VC Henrietta"; src: url("/fonts/VCHenrietta-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "VC Henrietta"; src: url("/fonts/VCHenrietta-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "VC Henrietta"; src: url("/fonts/VCHenrietta-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Young Serif"; src: url("/fonts/uncut/young-serif-400.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root,
+[data-pair] {
+    --font-display: "VC Henrietta", Georgia, serif;
+    --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 500;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="fraunces+azeret-mono"] {
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Azeret Mono", ui-monospace, Menlo, monospace;
+    --title-weight: 700;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="martian-mono+lexend"] {
+    --font-display: "Martian Mono", ui-monospace, Menlo, monospace;
+    --font-body: "Lexend", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 700;
+    --body-weight: 300;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="newsreader+hedvig-letters-sans"] {
+    --font-display: "Newsreader", Georgia, serif;
+    --font-body: "Hedvig Letters Sans", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 700;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="redaction+azeret-mono"] {
+    --font-display: "Redaction", Georgia, serif;
+    --font-body: "Azeret Mono", ui-monospace, Menlo, monospace;
+    --title-weight: 700;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="redaction+instrument-sans"] {
+    --font-display: "Redaction", Georgia, serif;
+    --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 700;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="space-grotesk+azeret-mono"] {
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Azeret Mono", ui-monospace, Menlo, monospace;
+    --title-weight: 700;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="space-grotesk+fragment-mono"] {
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Fragment Mono", ui-monospace, Menlo, monospace;
+    --title-weight: 700;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="space-grotesk+martian-mono"] {
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Martian Mono", ui-monospace, Menlo, monospace;
+    --title-weight: 700;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="tiempos-headline+franklin-gothic-urw"] {
+    --font-display: "Tiempos Headline", Georgia, serif;
+    --font-body: "Franklin Gothic URW", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 500;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="vc-henrietta+hedvig-letters-sans"] {
+    --font-display: "VC Henrietta", Georgia, serif;
+    --font-body: "Hedvig Letters Sans", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 500;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="vc-henrietta+instrument-sans"] {
+    --font-display: "VC Henrietta", Georgia, serif;
+    --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 500;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
+
+[data-pair="young-serif+syne"] {
+    --font-display: "Young Serif", Georgia, serif;
+    --font-body: "Syne", "Helvetica Neue", Arial, sans-serif;
+    --title-weight: 400;
+    --body-weight: 400;
+    --title-leading: 1.05;
+    --body-leading: 1.5;
+}
